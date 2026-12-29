@@ -25,9 +25,9 @@ class BookLoan:
 
 
 class StudentLoan(BookLoan):
-    def __init__(self, title, days_overdue, fee_per_day, discount_percent: float = 0.0):
+    def __init__(self, title, days_overdue, fee_per_day, discount_percent: float):
         super().__init__(title, days_overdue, fee_per_day)
-        if discount_percent <= 0 or discount_percent > 100:
+        if discount_percent < 0 or discount_percent > 100:
             raise InvalidLoanError("Invalid Entries")
         self.discount_percent = discount_percent
 
